@@ -9,12 +9,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Megleren Sandnes – bar &amp; nattklubb">
 <meta property="og:description" content="Live musikk i 1. etasje, DJ i 2. etasje. Fredag og lørdag 20:00–03:30.">
-<meta property="og:image" content="https://adriandie.github.io/megleren-sandnes/img/megleren-logo-bokeh.webp">
+<meta property="og:image" content="https://adriandie.github.io/megleren-sandnes/img/hero-land.webp">
 <link rel="icon" href="img/logo-m.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/bokeh-bg.webp">
+<link rel="preload" as="image" href="img/hero-land.webp" media="(orientation: landscape)">
+<link rel="preload" as="image" href="img/hero-portrait-700.webp" media="(orientation: portrait)">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --black:#000;--surface:#0e0e0e;--bone:#fafaf2;--muted:#ccccc6;--dim:#9c9c9c;
@@ -70,9 +72,9 @@ a{color:inherit;text-decoration:none}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:160px 0 72px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.9) 100%)}
-.hero-mark{position:absolute;z-index:1;right:6%;top:50%;transform:translateY(-58%);width:min(34vw,440px);opacity:.92}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.92) 100%),linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 60%)}
 .hero .wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 .hero h1{font-size:clamp(54px,7.6vw,112px);line-height:.9;letter-spacing:.005em}
 .hero .lead{margin:28px 0 40px;font-size:18px}
@@ -112,9 +114,10 @@ a{color:inherit;text-decoration:none}
 
 /* feature cards (typographic) */
 .features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.feat{position:relative;border-radius:4px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .2s var(--ease)}
-.feat:hover{box-shadow:inset 0 0 0 1px var(--ghost)}
-.feat-num{position:absolute;right:-6px;top:-18px;font-size:170px;line-height:1;color:rgba(250,250,242,.05);pointer-events:none}
+.feat{position:relative;border-radius:4px;min-height:480px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;background:var(--surface);overflow:hidden;isolation:isolate}
+.feat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.feat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.9) 100%)}
+.feat:hover>img{transform:scale(1.06)}
 .feat-word{align-self:flex-start;background:var(--bone);color:#000;font-size:32px;line-height:1;padding:9px 13px 7px;position:relative}
 .feat h3{font-size:28px;line-height:1;margin-bottom:12px}
 .feat p{color:var(--muted);font-size:15px;line-height:1.55;margin-bottom:22px}
@@ -165,6 +168,30 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 .foot-legal{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:16px;color:var(--dim);font-size:12px;flex-wrap:wrap}
 
 /* responsive */
+/* wide photo */
+.wide-photo{position:relative;overflow:hidden;aspect-ratio:21/9;margin-bottom:80px;background:var(--surface)}
+.wide-photo img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;will-change:transform}
+
+/* motion */
+.hero h1 .line{display:block;overflow:hidden;padding-top:.06em;margin-top:-.06em}
+.hero h1 .line>span{display:block}
+.hero-bg img{transform-origin:50% 40%}
+.js .hero-bg img{animation:heroZoom 2.6s cubic-bezier(.2,.7,.1,1) both}
+.js .hero h1 .line>span{animation:lineUp .9s var(--ease) both}
+.js .hero h1 .line:nth-child(2)>span{animation-delay:.08s}
+.js .hero h1 .line:nth-child(3)>span{animation-delay:.16s}
+.js .hero-fade{animation:fadeUp .9s var(--ease) .35s both}
+@keyframes heroZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js [data-reveal]{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js .feat[data-reveal]>img{transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.js .feat[data-reveal].in>img{transform:scale(1)}
+.js .feat[data-reveal].in:hover>img{transform:scale(1.06)}
+.site-header{transition:border-color .2s,transform .45s var(--ease)}
+.site-header.hide{transform:translateY(-100%)}
+
 @media (max-width:1100px){
   .program,.features{grid-template-columns:repeat(2,1fr)}
   .program{row-gap:56px}
@@ -179,7 +206,6 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
   .info{grid-template-columns:1fr;gap:56px}
   .hero .wrap{flex-direction:column;align-items:flex-start}
   .hero-addr{text-align:left}
-  .hero-mark{display:none}
 }
 @media (max-width:640px){
   :root{--gutter:24px;--sec:96px}
@@ -192,7 +218,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
   .hero-btns .pill{width:100%;height:56px}
   .program{grid-template-columns:1fr;row-gap:64px}
   .features{grid-template-columns:1fr;gap:20px}
-  .feat{min-height:320px;padding:24px}
+  .feat{min-height:440px;padding:24px}
   .split-img{min-height:auto;aspect-ratio:1/1}
   .split-body{padding:56px 24px 48px}
   .foot-top{flex-direction:column;align-items:flex-start;gap:28px}
@@ -201,9 +227,12 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
   .foot-cols div:last-child{grid-column:1/-1}
   .hours li,.info-card .big{font-size:28px}
   .marquee{padding:36px 0}
+  .wide-photo{aspect-ratio:4/3;margin-bottom:56px}
 }
 @media (prefers-reduced-motion:reduce){
-  .marquee-track{animation:none}
+  .marquee-track,.js .hero-bg img,.js .hero h1 .line>span,.js .hero-fade{animation:none}
+  .js [data-reveal],.js .feat[data-reveal]>img{opacity:1;transform:none}
+  .wide-photo img{transform:none!important}
   *{transition:none!important}
 }
 </style>
@@ -254,24 +283,26 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 
 <main>
   <section class="hero">
-    <img class="hero-bg" src="img/bokeh-bg.webp" alt="" fetchpriority="high">
-    <img class="hero-mark" src="img/logo-m.png" alt="">
+    <picture class="hero-bg">
+      <source media="(orientation: portrait)" srcset="img/hero-portrait-700.webp 700w, img/hero-portrait.webp 1206w" sizes="100vw">
+      <img src="img/hero-land.webp" alt="Fullt dansegulv med laserlys på Megleren" fetchpriority="high">
+    </picture>
     <div class="wrap">
       <div>
-        <h1 class="display">Live musikk nede.<br>DJ oppe.<br>Helt til 03:30.</h1>
-        <p class="lead">Bar og nattklubb i Industrigata 2, Sandnes. To etasjer, to stemninger, én natt.</p>
-        <div class="hero-btns">
+        <h1 class="display"><span class="line"><span>Live musikk nede.</span></span><span class="line"><span>DJ oppe.</span></span><span class="line"><span>Helt til 03:30.</span></span></h1>
+        <p class="lead hero-fade">Bar og nattklubb i Industrigata 2, Sandnes. To etasjer, to stemninger, én natt.</p>
+        <div class="hero-btns hero-fade">
           <a href="mailto:booking@megleren-sandnes.no?subject=Booking%20av%20bord" class="pill pill-solid pill-lg">Book bord</a>
           <a href="#program" class="pill pill-outline pill-lg">Se helgen</a>
         </div>
       </div>
-      <p class="hero-addr">Industrigata 2<br>Sandnes</p>
+      <p class="hero-addr hero-fade">Industrigata 2<br>Sandnes</p>
     </div>
   </section>
 
   <section class="sec" id="program">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <div>
           <p class="eyebrow">Hver helg</p>
           <h2 class="display">Fredag og lørdag<br>er våre.</h2>
@@ -281,7 +312,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
         </div>
       </div>
       <div class="program">
-        <article class="ev">
+        <article class="ev" data-reveal>
           <div class="poster p-bone" aria-hidden="true">
             <div class="poster-top"><span>Megleren</span><span>Sandnes</span></div>
             <div><p class="poster-big display">Fredag</p><p class="poster-lines"><span>1. etg</span>Live musikk<br><span>2. etg</span>DJ</p></div>
@@ -292,7 +323,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
           <h3 class="display">Fredag på Megleren</h3>
           <a href="mailto:booking@megleren-sandnes.no?subject=Bordbooking%20fredag" class="pill pill-solid pill-card">Book bord</a>
         </article>
-        <article class="ev">
+        <article class="ev" data-reveal>
           <div class="poster p-bokeh" aria-hidden="true">
             <div class="poster-top"><span>Megleren</span><span>Sandnes</span></div>
             <div><p class="poster-big display">Lørdag</p><p class="poster-lines"><span>1. etg</span>Live musikk<br><span>2. etg</span>DJ</p></div>
@@ -303,7 +334,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
           <h3 class="display">Lørdag på Megleren</h3>
           <a href="mailto:booking@megleren-sandnes.no?subject=Bordbooking%20l%C3%B8rdag" class="pill pill-solid pill-card">Book bord</a>
         </article>
-        <article class="ev">
+        <article class="ev" data-reveal>
           <div class="poster p-dark" aria-hidden="true">
             <div class="poster-top"><span class="ev-tag">Privat</span><span>2. etasje</span></div>
             <div><p class="poster-mid display">Fest før<br>klubben</p><p class="poster-lines"><span>Fre + lør</span>til kl. 23<br><span>Min.</span>10 personer</p></div>
@@ -314,7 +345,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
           <h3 class="display">Leie 2. etasje før klubben</h3>
           <a href="#andre-etasje" class="pill pill-solid pill-card">Les mer</a>
         </article>
-        <article class="ev">
+        <article class="ev" data-reveal>
           <div class="poster p-frame" aria-hidden="true">
             <div class="poster-top"><span class="ev-tag">Privat</span><span>2. etasje</span></div>
             <div><p class="poster-mid display">Hele<br>etasjen</p><p class="poster-lines"><span>Ukedager</span>til 03:30<br><span>Min.</span>10 personer</p></div>
@@ -331,7 +362,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 
   <section class="sec" id="opplevelsen">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <div>
           <p class="eyebrow">Opplevelsen</p>
           <h2 class="display">Åpner kl. 20.<br>Stenger 03:30.</h2>
@@ -341,23 +372,23 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
         </div>
       </div>
       <div class="features">
-        <div class="feat">
-          <span class="feat-num display" aria-hidden="true">01</span>
+        <div class="feat" data-reveal>
+          <img src="img/bar-gjeng-640.webp" srcset="img/bar-gjeng-640.webp 640w, img/bar-gjeng.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Venner med drinker ved baren på Megleren" loading="lazy">
           <span class="feat-word display">Lytt</span>
           <div><h3 class="display">Live musikk i 1. etg</h3><p>Baren, musikken og stemningen før natta tar av.</p><a href="#apningstider" class="pill pill-outline pill-sm">Åpningstider</a></div>
         </div>
-        <div class="feat">
-          <span class="feat-num display" aria-hidden="true">02</span>
+        <div class="feat" data-reveal>
+          <img src="img/dans-640.webp" srcset="img/dans-640.webp 640w, img/dans.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Gjest som peker mot kameraet på dansegulvet" loading="lazy">
           <span class="feat-word display">Dans</span>
           <div><h3 class="display">DJ i 2. etg</h3><p>Natten er bedre enn dagen. Dansegulvet er åpent til 03:30.</p><a href="mailto:booking@megleren-sandnes.no?subject=Booking%20av%20bord" class="pill pill-outline pill-sm">Book bord</a></div>
         </div>
-        <div class="feat">
-          <span class="feat-num display" aria-hidden="true">03</span>
+        <div class="feat" data-reveal>
+          <img src="img/venner-640.webp" srcset="img/venner-640.webp 640w, img/venner.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Venninner som smiler i lyset på Megleren" loading="lazy">
           <span class="feat-word display">Jobb</span>
           <div><h3 class="display">Firmafest</h3><p>Skal bedriften feire? Ta kontakt, så setter vi opp kvelden for dere.</p><a href="mailto:post@megleren-sandnes.no?subject=Firmafest" class="pill pill-outline pill-sm">Send forespørsel</a></div>
         </div>
-        <div class="feat">
-          <span class="feat-num display" aria-hidden="true">04</span>
+        <div class="feat" data-reveal>
+          <img src="img/skal-bw-640.webp" srcset="img/skal-bw-640.webp 640w, img/skal-bw.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="To venninner i svart-hvitt på Megleren" loading="lazy">
           <span class="feat-word display">Skål</span>
           <div><h3 class="display">Bursdag &amp; utdrikningslag</h3><p>Feir hos oss – vi hjelper deg å skreddersy kvelden.</p><a href="mailto:post@megleren-sandnes.no?subject=Bursdagsfeiring" class="pill pill-outline pill-sm">Send forespørsel</a></div>
         </div>
@@ -367,7 +398,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 
   <section class="sec" id="andre-etasje">
     <div class="wrap">
-      <div class="split">
+      <div class="split" data-reveal>
         <div class="split-img"><img src="img/megleren-logo-bokeh.webp" srcset="img/megleren-logo-bokeh-640.webp 640w, img/megleren-logo-bokeh.webp 960w" sizes="(max-width:900px) 100vw, 50vw" alt="Megleren bar &amp; nattklubb-logo på gyllen bakgrunn" loading="lazy"></div>
         <div class="split-body">
           <p class="eyebrow">Privat arrangement</p>
@@ -389,27 +420,33 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 
   <section class="sec" id="apningstider">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <div>
           <p class="eyebrow">Finn oss</p>
           <h2 class="display">Industrigata 2.<br>Sandnes.</h2>
         </div>
+        <div class="sec-head-r">
+          <p class="lead">Se etter køen i Industrigata.</p>
+        </div>
       </div>
+      <figure class="wide-photo" data-reveal>
+        <img src="img/gata-wide-700.webp" srcset="img/gata-wide-700.webp 700w, img/gata-wide.webp 1206w" sizes="100vw" alt="Kø og gjester i gata utenfor Megleren en sommerkveld" loading="lazy">
+      </figure>
       <div class="info" id="kontakt">
-        <div class="info-card">
+        <div class="info-card" data-reveal>
           <p class="meta">Åpningstider</p>
           <ul class="hours display">
             <li><span>Fredag</span><span>20:00–03:30</span></li>
             <li><span>Lørdag</span><span>20:00–03:30</span></li>
           </ul>
         </div>
-        <div class="info-card">
+        <div class="info-card" data-reveal>
           <p class="meta">Booking</p>
           <p class="big display">Bord eller 2. etasje</p>
           <p>Send forespørsel til booking@megleren-sandnes.no. 2. etasje krever minimum 10 personer.</p>
           <a href="mailto:booking@megleren-sandnes.no" class="pill pill-solid">Send e-post</a>
         </div>
-        <div class="info-card">
+        <div class="info-card" data-reveal>
           <p class="meta">Kontakt</p>
           <p class="big display"><a href="tel:+4751666661">51 66 66 61</a></p>
           <p><a href="mailto:post@megleren-sandnes.no">post@megleren-sandnes.no</a><br>Industrigata 2, 4307 Sandnes</p>
@@ -450,7 +487,22 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 
 <script>
 const header=document.querySelector('.site-header');
-addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40),{passive:true});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide=document.querySelector('.wide-photo img');
+let lastY=scrollY,ticking=false;
+function onScroll(){
+  const y=scrollY;
+  header.classList.toggle('scrolled',y>40);
+  if(!drawer.classList.contains('open')) header.classList.toggle('hide',y>lastY&&y>400);
+  lastY=y;
+  if(wide&&!reduce){const r=wide.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;wide.style.transform='translate3d(0,'+(p*-5).toFixed(2)+'%,0)'}}
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+// stagger siblings in grids
+document.querySelectorAll('.program,.features,.info').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i%4)*0.09+'s')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
 const drawer=document.getElementById('drawer'),openBtn=document.querySelector('.header-cta .burger');
 const setMenu=o=>{drawer.classList.toggle('open',o);drawer.setAttribute('aria-hidden',!o);openBtn.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 openBtn.addEventListener('click',()=>setMenu(true));
