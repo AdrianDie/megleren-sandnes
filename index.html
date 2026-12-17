@@ -125,7 +125,8 @@ a{color:inherit;text-decoration:none}
 /* split booking block */
 .split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ghost)}
 .split-img{position:relative;min-height:600px;background:#000}
-.split-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split-img{display:flex;align-items:center;justify-content:center}
+.split-img img{position:static;width:100%;max-width:600px;height:auto;aspect-ratio:1/1;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
 .split-body{padding:80px 56px;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
 .split-body h2{font-size:clamp(40px,4vw,56px);line-height:.95;margin-bottom:24px;padding-top:.1em}
 .split-body .lead{margin:0 auto 40px;text-align:center}
@@ -138,11 +139,12 @@ a{color:inherit;text-decoration:none}
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .info-card{border-top:1px solid var(--bone);padding-top:28px}
 .info-card .meta{color:var(--dim);margin-bottom:20px}
-.info-card .big{font-size:32px;line-height:1.05}
+.info-card .big{font-size:32px;line-height:1.05;color:var(--bone)}
 .info-card p{color:var(--muted);margin-top:14px;line-height:1.6}
+.nowrap{white-space:nowrap}
 .hours{list-style:none}
 .hours li{display:flex;justify-content:space-between;font-size:32px;line-height:1.3}
-.hours li span:last-child{color:var(--muted)}
+.hours li span:last-child{color:var(--bone)}
 .info-card .pill{margin-top:28px}
 
 /* marquee */
@@ -184,11 +186,11 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 @keyframes heroZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
 @keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.js [data-reveal]{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .45s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
 .js [data-reveal].in{opacity:1;transform:none}
-.js .feat[data-reveal]>img{transform:scale(1.12);transition:transform 1.6s var(--ease)}
-.js .feat[data-reveal].in>img{transform:scale(1)}
-.js .feat[data-reveal].in:hover>img{transform:scale(1.06)}
+.js .feat[data-zoom]>img{transform:scale(1.1);transition:transform 1.4s var(--ease)}
+.js .feat[data-zoom].in>img{transform:scale(1)}
+.js .feat[data-zoom].in:hover>img{transform:scale(1.06)}
 .site-header{transition:border-color .2s,transform .45s var(--ease)}
 .site-header.hide{transform:translateY(-100%)}
 
@@ -213,13 +215,14 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
   .brand img{width:34px;height:34px}
   .brand-name{font-size:17px}
   .hero{padding:120px 0 56px}
+  .hero h1{font-size:min(54px,11vw)}
   .hero .lead{font-size:16px;margin:24px 0 36px}
   .hero-btns{flex-direction:column;width:100%;gap:14px}
   .hero-btns .pill{width:100%;height:56px}
   .program{grid-template-columns:1fr;row-gap:64px}
   .features{grid-template-columns:1fr;gap:20px}
   .feat{min-height:440px;padding:24px}
-  .split-img{min-height:auto;aspect-ratio:1/1}
+  .split-img{min-height:auto}
   .split-body{padding:56px 24px 48px}
   .foot-top{flex-direction:column;align-items:flex-start;gap:28px}
   .socials{margin-left:0}
@@ -231,7 +234,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 }
 @media (prefers-reduced-motion:reduce){
   .marquee-track,.js .hero-bg img,.js .hero h1 .line>span,.js .hero-fade{animation:none}
-  .js [data-reveal],.js .feat[data-reveal]>img{opacity:1;transform:none}
+  .js [data-reveal],.js .feat[data-zoom]>img{opacity:1;transform:none}
   .wide-photo img{transform:none!important}
   *{transition:none!important}
 }
@@ -372,22 +375,22 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
         </div>
       </div>
       <div class="features">
-        <div class="feat" data-reveal>
+        <div class="feat" data-zoom>
           <img src="img/bar-gjeng-640.webp" srcset="img/bar-gjeng-640.webp 640w, img/bar-gjeng.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Venner med drinker ved baren på Megleren" loading="lazy">
           <span class="feat-word display">Lytt</span>
           <div><h3 class="display">Live musikk i 1. etg</h3><p>Baren, musikken og stemningen før natta tar av.</p><a href="#apningstider" class="pill pill-outline pill-sm">Åpningstider</a></div>
         </div>
-        <div class="feat" data-reveal>
+        <div class="feat" data-zoom>
           <img src="img/dans-640.webp" srcset="img/dans-640.webp 640w, img/dans.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Gjest som peker mot kameraet på dansegulvet" loading="lazy">
           <span class="feat-word display">Dans</span>
           <div><h3 class="display">DJ i 2. etg</h3><p>Natten er bedre enn dagen. Dansegulvet er åpent til 03:30.</p><a href="mailto:booking@megleren-sandnes.no?subject=Booking%20av%20bord" class="pill pill-outline pill-sm">Book bord</a></div>
         </div>
-        <div class="feat" data-reveal>
+        <div class="feat" data-zoom>
           <img src="img/venner-640.webp" srcset="img/venner-640.webp 640w, img/venner.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Venninner som smiler i lyset på Megleren" loading="lazy">
           <span class="feat-word display">Jobb</span>
           <div><h3 class="display">Firmafest</h3><p>Skal bedriften feire? Ta kontakt, så setter vi opp kvelden for dere.</p><a href="mailto:event@megleren-sandnes.no?subject=Firmafest" class="pill pill-outline pill-sm">Send forespørsel</a></div>
         </div>
-        <div class="feat" data-reveal>
+        <div class="feat" data-zoom>
           <img src="img/skal-bw-640.webp" srcset="img/skal-bw-640.webp 640w, img/skal-bw.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="To venninner i svart-hvitt på Megleren" loading="lazy">
           <span class="feat-word display">Skål</span>
           <div><h3 class="display">Bursdag &amp; utdrikningslag</h3><p>Feir hos oss – vi hjelper deg å skreddersy kvelden.</p><a href="mailto:event@megleren-sandnes.no?subject=Bursdagsfeiring" class="pill pill-outline pill-sm">Send forespørsel</a></div>
@@ -398,7 +401,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 
   <section class="sec" id="andre-etasje">
     <div class="wrap">
-      <div class="split" data-reveal>
+      <div class="split">
         <div class="split-img"><img src="img/megleren-logo-bokeh.webp" srcset="img/megleren-logo-bokeh-640.webp 640w, img/megleren-logo-bokeh.webp 960w" sizes="(max-width:900px) 100vw, 50vw" alt="Megleren bar &amp; nattklubb-logo på gyllen bakgrunn" loading="lazy"></div>
         <div class="split-body">
           <p class="eyebrow">Privat arrangement</p>
@@ -430,7 +433,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
           <p class="lead">Se etter køen i Industrigata.</p>
         </div>
       </div>
-      <figure class="wide-photo" data-reveal>
+      <figure class="wide-photo">
         <img src="img/gata-wide-700.webp" srcset="img/gata-wide-700.webp 700w, img/gata-wide.webp 1206w" sizes="100vw" alt="Kø og gjester i gata utenfor Megleren en sommerkveld" loading="lazy">
       </figure>
       <div class="info" id="kontakt">
@@ -444,7 +447,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
         <div class="info-card" data-reveal>
           <p class="meta">Booking</p>
           <p class="big display">Bord eller 2. etasje</p>
-          <p>Bord: booking@megleren-sandnes.no.<br>Arrangement og 2. etasje: event@megleren-sandnes.no.</p>
+          <p>Bord: <a class="nowrap" href="mailto:booking@megleren-sandnes.no">booking@megleren-sandnes.no</a><br>Arrangement og 2. etasje:<br><a class="nowrap" href="mailto:event@megleren-sandnes.no">event@megleren-sandnes.no</a></p>
           <a href="mailto:booking@megleren-sandnes.no" class="pill pill-solid">Send e-post</a>
         </div>
         <div class="info-card" data-reveal>
@@ -490,20 +493,28 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
 const header=document.querySelector('.site-header');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide=document.querySelector('.wide-photo img');
-let lastY=scrollY,ticking=false;
+let lastY=scrollY,ticking=false,navJump=false,navT;
 function onScroll(){
   const y=scrollY;
   header.classList.toggle('scrolled',y>40);
-  if(!drawer.classList.contains('open')) header.classList.toggle('hide',y>lastY&&y>400);
+  if(!drawer.classList.contains('open')&&!navJump) header.classList.toggle('hide',y>lastY&&y>400);
   lastY=y;
   if(wide&&!reduce){const r=wide.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;wide.style.transform='translate3d(0,'+(p*-5).toFixed(2)+'%,0)'}}
   ticking=false;
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 // stagger siblings in grids
-document.querySelectorAll('.program,.features,.info').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i%4)*0.09+'s')));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+document.querySelectorAll('.program,.features,.info').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i%4)*0.05+'s')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 25% 0px'});
+document.querySelectorAll('[data-reveal],[data-zoom]').forEach(el=>io.observe(el));
+// menu/anchor jumps: show everything at once and keep the header visible
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('in'));
+  header.classList.remove('hide');navJump=true;clearTimeout(navT);navT=setTimeout(endJump,3000);
+}));
+function endJump(){if(!navJump)return;navJump=false;lastY=scrollY;clearTimeout(navT)}
+addEventListener('scrollend',()=>{if(navJump)endJump()});
+if(location.hash) document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('in'));
 const drawer=document.getElementById('drawer'),openBtn=document.querySelector('.header-cta .burger');
 const setMenu=o=>{drawer.classList.toggle('open',o);drawer.setAttribute('aria-hidden',!o);openBtn.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 openBtn.addEventListener('click',()=>setMenu(true));
