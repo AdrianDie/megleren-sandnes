@@ -29,7 +29,9 @@ body{background:var(--black);color:var(--bone);font-family:Outfit,"Helvetica Neu
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1400px;margin:0 auto;padding:0 var(--gutter)}
-.display{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase}
+/* Å og Ø tegnet om fra Anton (SIL OFL) så de holder samme høyde som de andre versalene */
+@font-face{font-family:"Anton Norsk";src:url(data:font/woff2;base64,d09GMgABAAAAAALoAA4AAAAABWwAAAKWAAIdsgAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmAAPBEICoFYgVcBNgIkAwwLCAAEIAWDbgcgG24ECC4C3M1FUGNBEcUWimKsl7PwSwN5LUZAjbW9e/WGWf+KWKQUbQwpkKxRgmZKdAuJyv3/+03EElQS56IaaaYTi/jTL/eL1rKQt9N3ljIXa23v1aaL9/tqkswEt9CgiYaCN4ik14hog+nQh6i60lJFG37+b8a1xT/FFuDc9ocFFEgUxVmAYUA9H+tu0700krMTP9ts3I7WLyYlcg+RsTxLQBUQBFEQBJQNKIiumsxuyMhCSgANTGmIdcvuJNpVyMuU4WzmHNmHHLl+9hE4fjuR8tnMKoCKvEN3tyfa8OPBuFT4O4pUZuM+PxI9AuSe8k/AiDgiAF1xQZowIyKPg5ikb6aPK9NsIgoIQkoajKvJo4AlEesiIAsfliniaDQGFUedYU7RvBR3iBqlxHYGsHhF2R4iSyPPdh8Wr6k7I2RpmAgc4qV8wgEQtDS4g5SyNx8epGeok1zKEfpZ7qCW3jDOjUv30yzCRXW36XDYsPrkKyXU2BdXEKLoh0eu9/L/WP14+h4MAF8Mv+6a/xX7XmjZ6l8LOmWmonx4+baLswEExMELfu94jKn4yzBJAI/pIvhds1/BUDp+n/8RkRdB4OeTzL8kKjRALG5GQE+Zl5u80RBkTEjUBByLhsSFLBk4wXuvFoS+rUCGkEVgOAcYGdgjwAeOABM6B9KBFxYkETeOQrmIw1hqAw38XYfBNtbXxwgOznXVc4O0+VuEGBVBIZ3D1q8Mlwh7SX5zL1+UWQoC7w5Fi74LCwHiGpVwQ+hsxB1wPepOWaFz4LfvNvbAMwOhF1T3SVSHfCHHhqITMtSzemPl9SGE6MLjmKC6uFIRwO+HgAuziVdeu2MM2vxDthuLYHDYemyCqgdZmL5nS3tx4P9P1gIA) format("woff2");unicode-range:U+C5,U+D8}
+.display{font-family:"Anton Norsk",Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase}
 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;margin-bottom:24px}
 .meta{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
 .lead{color:var(--muted);font-size:17px;line-height:1.6;max-width:440px}
@@ -77,8 +79,6 @@ a{color:inherit;text-decoration:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.92) 100%),linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 60%)}
 .hero .wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 .hero h1{font-size:clamp(54px,7.6vw,112px);line-height:.9;letter-spacing:.005em}
-/* Anton: ringen i Å stikker 0,37em over versalene – linjer med Å under en annen linje trenger luft */
-.display .aa{display:inline-block;padding-top:.3em}
 .hero .lead{margin:28px 0 40px;font-size:18px}
 .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
 .hero-addr{text-align:right;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;line-height:1.8}
@@ -310,7 +310,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
       <div class="sec-head" data-reveal>
         <div>
           <p class="eyebrow">Hver helg</p>
-          <h2 class="display">Fredag og lørdag<br><span class="aa">er våre.</span></h2>
+          <h2 class="display">Fredag og lørdag<br>er våre.</h2>
         </div>
         <div class="sec-head-r">
           <p class="lead">Dørene åpner kl. 20:00. Live musikk i 1. etasje, DJ i 2. etasje – og bar i begge.</p>
