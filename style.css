@@ -193,7 +193,7 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);background:radial-gr
   .hero-addr{text-align:left}
 }
 @media (max-width:640px){
-  :root{--gutter:24px;--sec:96px}
+  :root{--gutter:24px;--sec:136px}
   .header-in,.drawer-top{height:66px}
   .brand img{width:34px;height:34px}
   .brand-name{font-size:17px}
