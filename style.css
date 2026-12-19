@@ -66,7 +66,7 @@ h1{font-size:clamp(52px,7.2vw,122px);line-height:1;margin-bottom:26px}
 
 /* 2. etasje */
 .lei{padding:var(--sek) 0 var(--sek) var(--g);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
-.lei .foto{order:2;height:min(52vw,700px);border-radius:999px 0 0 999px;background:url(img/skal-bw.webp) 88% 4%/165%}
+.lei .foto{order:2;height:min(52vw,700px);border-radius:999px 0 0 999px;background:url(img/skal-bw.webp) 85% 0/auto 138%}
 .lei .inn>p{max-width:38ch;margin:26px 0 40px}
 .fakta{max-width:480px;margin-bottom:42px}
 .fakta>div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--strek)}
@@ -90,6 +90,7 @@ footer .sos{display:flex;gap:28px;margin-left:auto;color:var(--lys);font-weight:
 .info{padding:0 var(--g) var(--sek);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:56px clamp(32px,5vw,80px)}
 .info>div{border-top:1px solid var(--strek);padding-top:28px}.info .lenke{display:inline-block;margin-top:16px;color:var(--lys)}
 
+@media(min-width:2000px){.lei .foto{height:40vw}}
 @media(max-width:1060px){.topp nav,.topp>.btn{display:none}.topp .menyknapp{display:block}
  .finn .inn{grid-template-columns:1fr 1fr}.finn .inn>div:first-child{grid-column:1/-1}}
 @media(max-width:1060px) and (orientation:portrait){.sirkel{--d:104vw;right:-22vw;top:44%}.hero::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#000 60%)}h1{font-size:11vw}}
@@ -100,7 +101,7 @@ footer .sos{display:flex;gap:28px;margin-left:auto;color:var(--lys);font-weight:
  .hero::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#000 60%)}
  h1{font-size:min(13vw,84px)}h2{font-size:min(12.4vw,64px)}
  .valg{grid-template-columns:1fr;gap:64px}.valg .bilde{height:80vw}
- .kveld{grid-template-columns:1fr}.kveld::after{left:0;right:0;top:50%;bottom:auto;width:auto;height:14px;margin:-7px 0 0}
+ .kveld{grid-template-columns:1fr}.kveld::after{left:var(--g);right:var(--g);top:50%;bottom:auto;width:auto;height:1px;margin:0;background:#a9a8a0}
  .kveld>div,.kveld>div+div{padding:64px var(--g) 60px;min-height:340px}.kveld>div{height:100%}.kveld h2{padding-bottom:40px}
  .lei,.kontakt{grid-template-columns:1fr;gap:56px}.lei .foto,.kontakt .foto{order:0;height:82vw;margin-left:4vw}
  .lei .inn,.kontakt .inn{padding-right:var(--g)}.kontakt{padding-top:120px;padding-bottom:110px}.kontakt .foto{order:2}
