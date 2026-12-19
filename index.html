@@ -2,272 +2,80 @@
 <html lang="nb">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Megleren Sandnes | Bar &amp; nattklubb i Industrigata 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megleren Sandnes | Bar og nattklubb i Industrigata 2</title>
 <meta name="description" content="Megleren er bar og nattklubb i Industrigata 2, Sandnes. Live musikk i 1. etasje, DJ i 2. etasje. Book bord, firmafest, bursdag eller hele 2. etasje.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Megleren Sandnes – bar &amp; nattklubb">
-<meta property="og:description" content="Live musikk i 1. etasje, DJ i 2. etasje. Fredag og lørdag 20:00–03:30.">
+<meta property="og:title" content="Megleren Sandnes | Bar og nattklubb i Industrigata 2">
+<meta property="og:description" content="Megleren er bar og nattklubb i Industrigata 2, Sandnes. Live musikk i 1. etasje, DJ i 2. etasje. Book bord, firmafest, bursdag eller hele 2. etasje.">
 <meta property="og:image" content="https://adriandie.github.io/megleren-sandnes/img/hero-land.webp">
 <link rel="icon" href="img/logo-m.png">
+<link rel="preload" as="image" href="img/hero-portrait.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/hero-portrait-700.webp" media="(max-width:760px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-land.webp" media="(orientation: landscape)">
-<link rel="preload" as="image" href="img/hero-portrait-700.webp" media="(orientation: portrait)">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header class="site-header" id="top">
-  <div class="wrap header-in">
-    <a href="#top" class="brand" aria-label="Megleren Sandnes – til toppen">
-      <img src="img/logo-m.png" alt="" width="40" height="40">
-      <span class="brand-txt"><span class="brand-name">MEGLEREN</span><span class="brand-sub">BAR &amp; NATTKLUBB</span></span>
-    </a>
-    <nav class="main-nav" aria-label="Hovedmeny">
-      <a href="#booking" class="roll"><span>Booking</span><span>Booking</span></a>
-      <a href="#program" class="roll"><span>Program</span><span>Program</span></a>
-      <a href="#andre-etasje" class="roll"><span>2. etasje</span><span>2. etasje</span></a>
-      <a href="#apningstider" class="roll"><span>Åpningstider</span><span>Åpningstider</span></a>
-      <a href="kontakt.html" class="roll"><span>Kontakt</span><span>Kontakt</span></a>
-    </nav>
-    <div class="header-cta">
-      <a href="kontakt.html" class="pill pill-solid pill-sm">Book bord</a>
-      <button class="burger" aria-label="Åpne meny" aria-expanded="false" aria-controls="drawer">
-        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h18M0 6h18M0 11h18"/></svg>
-      </button>
-    </div>
-  </div>
+<header class="topp">
+  <a class="logo" href="index.html" aria-label="Megleren, til forsiden"><img src="img/logo-m.png" alt="" width="48" height="48"></a>
+  <nav aria-label="Hovedmeny"><a href="#booking">Booking</a><a href="#kvelden">Kvelden</a><a href="#andre-etasje">2.&nbsp;etasje</a><a href="#finn-oss">Finn oss</a><a href="kontakt.html">Kontakt</a></nav>
+  <a class="btn" href="kontakt.html">Book bord</a>
+  <button class="menyknapp" aria-expanded="false" aria-controls="meny">Meny</button>
 </header>
-
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-top">
-    <a href="#top" class="brand" data-close><img src="img/logo-m.png" alt="" width="34" height="34"><span class="brand-txt"><span class="brand-name">MEGLEREN</span><span class="brand-sub">BAR &amp; NATTKLUBB</span></span></a>
-    <button class="burger" style="display:flex" aria-label="Lukk meny" data-close>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l14 14M15 1L1 15"/></svg>
-    </button>
-  </div>
-  <nav aria-label="Mobilmeny">
-    <a href="#booking" class="display" data-close>Booking</a>
-    <a href="#program" class="display" data-close>Program</a>
-    <a href="#andre-etasje" class="display" data-close>2. etasje</a>
-    <a href="#apningstider" class="display" data-close>Åpningstider</a>
-    <a href="kontakt.html" class="display" data-close>Kontakt</a>
-  </nav>
-  <div class="drawer-foot">
-    <a href="kontakt.html" class="pill pill-solid pill-lg pill-full">Book bord</a>
-    <a href="tel:+4751666661" class="pill pill-outline pill-lg pill-full">Ring 51 66 66 61</a>
-  </div>
-</div>
-
+<div class="meny" id="meny"><div>
+  <div class="rad"><a class="logo" href="index.html" aria-label="Megleren, til forsiden"><img src="img/logo-m.png" alt="" width="48" height="48"></a><button class="menyknapp">Lukk</button></div>
+  <nav aria-label="Mobilmeny"><a href="#booking">Booking</a><a href="#kvelden">Kvelden</a><a href="#andre-etasje">2.&nbsp;etasje</a><a href="#finn-oss">Finn oss</a><a href="kontakt.html">Kontakt</a></nav>
+  <a class="btn" href="kontakt.html">Book bord</a>
+  <a class="ring-oss" href="tel:+4751666661">Ring 51 66 66 61</a>
+</div></div>
 <main>
-  <section class="hero">
-    <picture class="hero-bg">
-      <source media="(orientation: portrait)" srcset="img/hero-portrait-700.webp 700w, img/hero-portrait.webp 1206w" sizes="100vw">
-      <img src="img/hero-land.webp" alt="Fullt dansegulv med laserlys på Megleren" fetchpriority="high">
-    </picture>
-    <div class="wrap">
-      <div>
-        <h1 class="display"><span class="line"><span>Live musikk nede.</span></span><span class="line"><span>DJ oppe.</span></span><span class="line"><span>Helt til 03:30.</span></span></h1>
-        <p class="lead hero-fade">Bar og nattklubb i Industrigata 2, Sandnes.<span> To etasjer, to stemninger, én natt.</span></p>
-        <div class="hero-btns hero-fade">
-          <a href="kontakt.html" class="pill pill-solid pill-lg">Book bord</a>
-          <a href="#program" class="pill pill-outline pill-lg">Se helgen</a>
-        </div>
-      </div>
-      <p class="hero-addr hero-fade">Industrigata 2<br>Sandnes</p>
-    </div>
-  </section>
-
-  <section class="sec" id="booking">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div>
-          <p class="eyebrow">Booking</p>
-          <h2 class="display">Samle gjengen<br>hos oss.</h2>
-        </div>
-        <div class="sec-head-r">
-          <p class="lead">Book bord til helgen, eller send en forespørsel om firmafest, bursdag eller utdrikningslag.</p>
-        </div>
-      </div>
-      <div class="features">
-        <div class="feat" data-zoom>
-          <img src="img/bar-gjeng-640.webp" srcset="img/bar-gjeng-640.webp 640w, img/bar-gjeng.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Venner med drinker ved baren på Megleren" loading="lazy">
-          <span class="feat-word display">Bord</span>
-          <div><h3 class="display">Book bord</h3><p>Sikre dere bord fredag eller lørdag. Vi åpner kl. 20:00.</p><a href="kontakt.html" class="pill pill-solid pill-sm">Book bord</a></div>
-        </div>
-        <div class="feat" data-zoom>
-          <img src="img/venner-640.webp" srcset="img/venner-640.webp 640w, img/venner.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Venninner som smiler i lyset på Megleren" loading="lazy">
-          <span class="feat-word display">Jobb</span>
-          <div><h3 class="display">Firmafest</h3><p>Skal bedriften feire? Ta kontakt, så setter vi opp kvelden for dere.</p><a href="mailto:event@megleren-sandnes.no?subject=Firmafest" class="pill pill-outline pill-sm">Send forespørsel</a></div>
-        </div>
-        <div class="feat" data-zoom>
-          <img src="img/skal-bw-640.webp" srcset="img/skal-bw-640.webp 640w, img/skal-bw.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="To venninner i svart-hvitt på Megleren" loading="lazy">
-          <span class="feat-word ring display">Skål</span>
-          <div><h3 class="display">Bursdag &amp; utdrikningslag</h3><p>Feir hos oss – vi hjelper deg å skreddersy kvelden.</p><a href="mailto:event@megleren-sandnes.no?subject=Bursdagsfeiring" class="pill pill-outline pill-sm">Send forespørsel</a></div>
-        </div>
-        <div class="feat" data-zoom>
-          <img src="img/dans-640.webp" srcset="img/dans-640.webp 640w, img/dans.webp 1206w" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Gjest som peker mot kameraet på dansegulvet" loading="lazy">
-          <span class="feat-word display">Dans</span>
-          <div><h3 class="display">Live musikk og DJ</h3><p>Live musikk i 1. etasje, DJ og dansegulv i 2. etasje til 03:30.</p><a href="#program" class="pill pill-outline pill-sm">Se helgen</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="program">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div>
-          <p class="eyebrow">Hver helg</p>
-          <h2 class="display">Fredag og lørdag<br><span class="aa">er våre.</span></h2>
-        </div>
-        <div class="sec-head-r">
-          <p class="lead">Dørene åpner kl. 20:00. Live musikk i 1. etasje, DJ i 2. etasje – og bar i begge.</p>
-        </div>
-      </div>
-      <div class="program">
-        <article class="ev" data-reveal>
-          <div class="poster p-bone" aria-hidden="true">
-            <div class="poster-top"><span>Megleren</span><span>Sandnes</span></div>
-            <div><p class="poster-big display">Fredag</p><p class="poster-lines"><span>1. etg</span>Live musikk<br><span>2. etg</span>DJ</p></div>
-            <div class="poster-bot"><span>20:00–03:30</span><img src="img/logo-m.png" alt=""></div>
-          </div>
-          <p class="meta">Fredag</p>
-          <p class="ev-date">20:00–03:30 <span>/ 1. + 2. etasje</span></p>
-          <h3 class="display">Fredag på Megleren</h3>
-          <a href="kontakt.html" class="pill pill-solid pill-card">Book bord</a>
-        </article>
-        <article class="ev" data-reveal>
-          <div class="poster p-bokeh" aria-hidden="true">
-            <div class="poster-top"><span>Megleren</span><span>Sandnes</span></div>
-            <div><p class="poster-big display">Lørdag</p><p class="poster-lines"><span>1. etg</span>Live musikk<br><span>2. etg</span>DJ</p></div>
-            <div class="poster-bot"><span>20:00–03:30</span><img src="img/logo-m.png" alt=""></div>
-          </div>
-          <p class="meta">Lørdag</p>
-          <p class="ev-date">20:00–03:30 <span>/ 1. + 2. etasje</span></p>
-          <h3 class="display">Lørdag på Megleren</h3>
-          <a href="kontakt.html" class="pill pill-solid pill-card">Book bord</a>
-        </article>
-        <article class="ev" data-reveal>
-          <div class="poster p-dark" aria-hidden="true">
-            <div class="poster-top"><span class="ev-tag">Privat</span><span>2. etasje</span></div>
-            <div><p class="poster-mid display">Fest før<br>klubben</p><p class="poster-lines"><span>Fre + lør</span>til kl. 23<br><span>Min.</span>10 personer</p></div>
-            <div class="poster-bot"><span>Megleren</span><img src="img/logo-m.png" alt=""></div>
-          </div>
-          <p class="meta">Fredag + lørdag</p>
-          <p class="ev-date">Frem til kl. 23 <span>/ 2. etasje</span></p>
-          <h3 class="display">Leie 2. etasje før klubben</h3>
-          <a href="#andre-etasje" class="pill pill-solid pill-card">Les mer</a>
-        </article>
-        <article class="ev" data-reveal>
-          <div class="poster p-frame" aria-hidden="true">
-            <div class="poster-top"><span class="ev-tag">Privat</span><span>2. etasje</span></div>
-            <div><p class="poster-mid display">Hele<br>etasjen</p><p class="poster-lines"><span>Ukedager</span>til 03:30<br><span>Min.</span>10 personer</p></div>
-            <div class="poster-bot"><span>Megleren</span><img src="img/logo-m.png" alt=""></div>
-          </div>
-          <p class="meta">Ukedager</p>
-          <p class="ev-date">Frem til kl. 03:30 <span>/ 2. etasje</span></p>
-          <h3 class="display">Hele etasjen for dere</h3>
-          <a href="#andre-etasje" class="pill pill-solid pill-card">Les mer</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="andre-etasje">
-    <div class="wrap">
-      <div class="split">
-        <div class="split-img"><img src="img/megleren-logo-bokeh.webp" srcset="img/megleren-logo-bokeh-640.webp 640w, img/megleren-logo-bokeh.webp 960w" sizes="(max-width:900px) 100vw, 50vw" alt="Megleren bar &amp; nattklubb-logo på gyllen bakgrunn" loading="lazy"></div>
-        <div class="split-body">
-          <p class="eyebrow">Privat arrangement</p>
-          <h2 class="display">Book hele<br>2. etasje.</h2>
-          <p class="lead">Bursdag, kickoff, skoleavslutning, utdrikningslag eller firmafest – vi hjelper deg å skreddersy arrangementet.</p>
-          <ul class="facts">
-                        <li><span>Fre + lør</span><span>Frem til kl. 23:00</span></li>
-            <li><span>Ukedager</span><span>Frem til kl. 03:30</span></li>
-            <li><span>Minimum</span><span>10 personer</span></li>
-            <li><span>E-post</span><span><a href="mailto:event@megleren-sandnes.no">event@megleren-sandnes.no</a></span></li>
-          </ul>
-          <div class="split-btns">
-            <a href="mailto:event@megleren-sandnes.no?subject=Leie%20av%202.%20etasje" class="pill pill-solid pill-lg pill-full">Send forespørsel</a>
-            <a href="tel:+4751666661" class="pill pill-outline pill-lg pill-full">Ring 51 66 66 61</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="apningstider">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div>
-          <p class="eyebrow">Finn oss</p>
-          <h2 class="display">Industrigata 2.<br>Sandnes.</h2>
-        </div>
-        <div class="sec-head-r">
-          <p class="lead">Se etter køen i Industrigata.</p>
-        </div>
-      </div>
-      <figure class="wide-photo">
-        <img src="img/gata-wide-700.webp" srcset="img/gata-wide-700.webp 700w, img/gata-wide.webp 1206w" sizes="100vw" alt="Kø og gjester i gata utenfor Megleren en sommerkveld" loading="lazy">
-      </figure>
-      <div class="info" id="kontakt">
-        <div class="info-card" data-reveal>
-          <p class="meta">Åpningstider</p>
-          <ul class="hours display">
-            <li><span>Fredag</span><span>20:00–03:30</span></li>
-            <li><span>Lørdag</span><span>20:00–03:30</span></li>
-          </ul>
-        </div>
-        <div class="info-card" data-reveal>
-          <p class="meta">Booking</p>
-          <p class="big display">Bord eller 2. etasje</p>
-          <p>Bord: <a class="nowrap" href="mailto:booking@megleren-sandnes.no">booking@megleren-sandnes.no</a><br>Arrangement og 2. etasje:<br><a class="nowrap" href="mailto:event@megleren-sandnes.no">event@megleren-sandnes.no</a></p>
-          <a href="mailto:booking@megleren-sandnes.no" class="pill pill-solid">Send e-post</a>
-        </div>
-        <div class="info-card" data-reveal>
-          <p class="meta">Kontakt</p>
-          <p class="big display"><a href="tel:+4751666661">51 66 66 61</a></p>
-          <p><a href="mailto:post@megleren-sandnes.no">post@megleren-sandnes.no</a><br>Industrigata 2, 4307 Sandnes</p>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Industrigata+2%2C+4307+Sandnes" target="_blank" rel="noopener" class="pill pill-outline">Veibeskrivelse ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track display">
-      <span>Live musikk i 1. etg</span><i>·</i><span>DJ i 2. etg</span><i>·</i><span>Industrigata 2</span><i>·</i><span>Natten er bedre enn dagen</span><i>·</i>
-      <span>Live musikk i 1. etg</span><i>·</i><span>DJ i 2. etg</span><i>·</i><span>Industrigata 2</span><i>·</i><span>Natten er bedre enn dagen</span><i>·</i>
-    </div>
+<section class="hero">
+  <div class="sirkel" role="img" aria-label="Fullt dansegulv med laserlys på Megleren"><div class="halv v"></div><div class="halv h"></div></div>
+  <div class="hero-txt">
+    <h1>Dørene åpner<br>klokka åtte.</h1>
+    <p>Fredag og lørdag til 03:30. Bar og nattklubb i Industrigata 2, Sandnes.</p>
+    <a class="btn" href="kontakt.html">Book bord</a>
   </div>
+</section>
+
+<section class="valg" id="booking" aria-label="Booking">
+  <a href="kontakt.html"><div class="bilde"><img src="img/venner-640.webp" srcset="img/venner-640.webp 640w, img/venner.webp 1206w" sizes="(max-width:760px) 100vw, 40vw" alt="Tre venninner på Megleren" loading="lazy" width="1206" height="1211"></div><h3>Bord</h3><p>Fredag eller lørdag.</p></a>
+  <a href="kontakt.html#arrangement"><div class="bilde"><img src="img/bar-gjeng-640.webp" srcset="img/bar-gjeng-640.webp 640w, img/bar-gjeng.webp 1206w" sizes="(max-width:760px) 100vw, 50vw" alt="Fire venner med drinker på Megleren" loading="lazy" width="1206" height="1211"></div><h3>Firmafest</h3><p>Fortell hvor mange dere er, så setter vi opp kvelden.</p></a>
+  <a href="kontakt.html#arrangement"><div class="bilde"><img src="img/dans-640.webp" srcset="img/dans-640.webp 640w, img/dans.webp 1206w" sizes="(max-width:760px) 100vw, 40vw" alt="Gjest som peker mot kamera" loading="lazy" width="1206" height="1211"></div><h3>Bursdag</h3><p>Også utdrikningslag.</p></a>
+</section>
+
+<section class="kveld" id="kvelden" aria-label="Kvelden på Megleren">
+  <div><p>1.&nbsp;etasje</p><h2>Live musikk</h2><p>Start kvelden her, med noe godt i glasset.</p></div>
+  <div><p>2.&nbsp;etasje</p><h2>DJ og dansegulv</h2><p>Åpent til 03:30. Bar har vi her også.</p></div>
+</section>
+
+<section class="lei" id="andre-etasje">
+  <div class="foto" role="img" aria-label="Smilende gjest på Megleren"></div>
+  <div class="inn">
+    <h2>Ha hele 2.&nbsp;etasje for dere selv.</h2>
+    <p>Bursdag, kickoff, skoleavslutning, utdrikningslag eller firmafest. Vi hjelper dere med å sette opp kvelden.</p>
+    <dl class="fakta"><div><dt>Fredag og lørdag</dt><dd>Frem til 23:00</dd></div><div><dt>Ukedager</dt><dd>Frem til 03:30</dd></div><div><dt>Minimum</dt><dd>10 personer</dd></div></dl>
+    <div class="handling"><a class="btn" href="mailto:event@megleren-sandnes.no?subject=Leie%20av%202.%20etasje">Send forespørsel</a><a class="lenke" href="tel:+4751666661">Ring 51 66 66 61</a></div>
+  </div>
+</section>
+
+<section class="finn" id="finn-oss">
+  <img class="gate" src="img/gata-wide.webp" srcset="img/gata-wide-700.webp 700w, img/gata-wide.webp 1206w" sizes="100vw" alt="Kø og gjester i gata utenfor Megleren" loading="lazy" width="1206" height="675">
+  <div class="inn">
+    <div><h2>Industrigata 2,<br>Sandnes.</h2><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Industrigata+2%2C+4307+Sandnes" target="_blank" rel="noopener">Veibeskrivelse</a></div>
+    <div><h3>Åpningstider</h3><p>Fredag 20:00–03:30<br>Lørdag 20:00–03:30</p></div>
+    <div><h3>Kontakt</h3><p><a href="tel:+4751666661">51 66 66 61</a><br><a class="mail" href="mailto:post@megleren-sandnes.no">post@megleren-sandnes.no</a></p></div>
+  </div>
+</section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <a href="#top" class="brand"><img src="img/logo-m.png" alt="" width="40" height="40"><span class="brand-txt"><span class="brand-name">MEGLEREN</span><span class="brand-sub">BAR &amp; NATTKLUBB</span></span></a>
-      <address>Industrigata 2<br>4307 Sandnes</address>
-      <div class="mails"><a href="mailto:post@megleren-sandnes.no">post@megleren-sandnes.no</a><br><a href="mailto:booking@megleren-sandnes.no">booking@megleren-sandnes.no</a><br><a href="mailto:event@megleren-sandnes.no">event@megleren-sandnes.no</a></div>
-      <div class="socials">
-        <a href="https://www.instagram.com/meglerensandnes/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a>
-        <a href="https://www.tiktok.com/@meglerensandnes/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 01-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 01-5.2 1.7 2.9 2.9 0 013.2-4.5V9.4a6.3 6.3 0 00-5.4 10.7 6.3 6.3 0 0010.8-4.4V8.7a8.2 8.2 0 004.8 1.5V6.8a4.8 4.8 0 01-1-.1z"/></svg></a>
-        <a href="https://www.facebook.com/MeglerenSandnes" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.6l.4-4h-4V6.3c0-1 .2-1.3 1.1-1.3H18V0h-3.8C10.6 0 9 1.6 9 4.6V8z"/></svg></a>
-      </div>
-    </div>
-    <div class="foot-cols">
-      <div><p class="meta">Utforsk</p><a href="#booking" class="display">Booking</a><a href="#program" class="display">Program</a><a href="#apningstider" class="display">Åpningstider</a></div>
-      <div><p class="meta">Book</p><a href="kontakt.html" class="display">Bord</a><a href="#andre-etasje" class="display">2. etasje</a><a href="mailto:event@megleren-sandnes.no?subject=Firmafest" class="display">Firmafest</a></div>
-      <div><p class="meta">Følg oss</p><a href="https://www.instagram.com/meglerensandnes/" target="_blank" rel="noopener" class="display">Instagram</a><a href="https://www.tiktok.com/@meglerensandnes/" target="_blank" rel="noopener" class="display">TikTok</a><a href="https://www.facebook.com/MeglerenSandnes" target="_blank" rel="noopener" class="display">Facebook</a></div>
-    </div>
-    <div class="foot-legal"><span>© 2026 Megleren Sandnes</span><span>Industrigata 2, 4307 Sandnes</span></div>
-  </div>
+  <span>© 2026 Megleren Sandnes</span><span>Industrigata 2, 4307 Sandnes</span>
+  <div class="sos"><a class="lenke" href="https://www.instagram.com/meglerensandnes/" target="_blank" rel="noopener">Instagram</a><a class="lenke" href="https://www.tiktok.com/@meglerensandnes/" target="_blank" rel="noopener">TikTok</a><a class="lenke" href="https://www.facebook.com/MeglerenSandnes" target="_blank" rel="noopener">Facebook</a></div>
 </footer>
-
-<script src="main.js"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>
